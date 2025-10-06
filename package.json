@@ -1,0 +1,35 @@
+{
+  "name": "githubstackbuilders",
+  "version": "1.0.0",
+  "description": "REST API server for Github StackBuilders organization data",
+  "main": "dist/server.js",
+  "scripts": {
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SkyDragon00/Pet-Project-github-Stackbuilders.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/SkyDragon00/Pet-Project-github-Stackbuilders/issues"
+  },
+  "homepage": "https://github.com/SkyDragon00/Pet-Project-github-Stackbuilders#readme",
+  "dependencies": {
+    "fastify": "^5.6.1",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.1",
+    "@vitest/coverage-v8": "^3.2.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4"
+  }
+}
