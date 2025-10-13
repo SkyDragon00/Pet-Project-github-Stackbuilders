@@ -9,7 +9,7 @@ export type RawRepo = {
   html_url: string;
 };
 
-export async function listOrgRepos(org: string, token?: string): Promise<RawRepo[]> {
+export async function listOrgRepos(org: string): Promise<RawRepo[]> {
   let url = `${GITHUB_API}/orgs/${org}/repos?per_page=100&type=public&sort=updated&direction=desc`;
   const all: RawRepo[] = [];
 
@@ -17,7 +17,6 @@ export async function listOrgRepos(org: string, token?: string): Promise<RawRepo
     const res = await request(url, {
       headers: {
         "User-Agent": "sb-pet-project",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         "Accept": "application/vnd.github+json"
       }
     });

@@ -28,7 +28,7 @@ export function buildApp() {
   app.get("/org/:org/repos", async (req) => {
     const org = (req.params as any).org;
     const minStars = Number((req.query as any).minStars ?? 5);
-    const raw = await listOrgRepos(org, token);
+    const raw = await listOrgRepos(org);
     const repos = raw.map(normalize);
     return filterByStars(minStars)(repos);
   });
@@ -36,14 +36,14 @@ export function buildApp() {
   app.get("/org/:org/latest", async (req) => {
     const org = (req.params as any).org;
     const limit = Number((req.query as any).limit ?? 5);
-    const raw = await listOrgRepos(org, token);
+    const raw = await listOrgRepos(org);
     const repos = raw.map(normalize);
     return take(limit)(sortByUpdatedDesc(repos));
   });
 
   app.get("/org/:org/star-sum", async (req) => {
     const org = (req.params as any).org;
-    const raw = await listOrgRepos(org, token);
+    const raw = await listOrgRepos(org);
     const repos = raw.map(normalize);
     return { org, totalStars: sumStars(repos) };
   });

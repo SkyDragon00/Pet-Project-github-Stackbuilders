@@ -61,7 +61,7 @@ describe("API Routes", () => {
         url: "/org/stackbuilders/repos"
       });
 
-      expect(listOrgRepos).toHaveBeenCalledWith("stackbuilders", undefined);
+      expect(listOrgRepos).toHaveBeenCalledWith("stackbuilders");
     });
   });
 
