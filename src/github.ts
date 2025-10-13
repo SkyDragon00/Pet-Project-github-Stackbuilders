@@ -22,13 +22,12 @@ export async function listOrgRepos(org: string, token?: string): Promise<RawRepo
       }
     });
 
-    if (res.statusCode === 304) break; // conditional request case
+    if (res.statusCode === 304) break;
     if (res.statusCode >= 400) throw new Error(`GitHub error ${res.statusCode}`);
 
     const page = (await res.body.json()) as RawRepo[];
     all.push(...page);
 
-    // parse Link header for next
     const link = res.headers.link as string | undefined;
     const next = link?.split(",").find(p => p.includes('rel="next"'));
     url = next ? next.match(/<([^>]+)>/)?.[1] ?? "" : "";

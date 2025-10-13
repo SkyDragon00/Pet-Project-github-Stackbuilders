@@ -4,7 +4,6 @@ import { normalize, filterByStars, sortByUpdatedDesc, take, sumStars } from "./c
 
 export function buildApp() {
   const app = Fastify();
-  const token = process.env.GITHUB_TOKEN; // optional
 
   app.get("/", async (req, reply) => {
     return {
