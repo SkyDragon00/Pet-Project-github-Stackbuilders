@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { buildApp } from "../src/app";
 import fs from "node:fs/promises";
 
-// Mock the github module to use fixtures instead of real API calls
 vi.mock("../src/github", () => ({
   listOrgRepos: vi.fn()
 }));
@@ -15,12 +14,10 @@ describe("API Routes", () => {
 
   beforeEach(async () => {
     app = buildApp();
-    // Load fixture data
     mockRepos = JSON.parse(
       await fs.readFile("fixtures/stackbuilders-repos.json", "utf8")
     );
     
-    // Mock the listOrgRepos function to return fixture data
     vi.mocked(listOrgRepos).mockResolvedValue(mockRepos);
   });
 
@@ -34,11 +31,9 @@ describe("API Routes", () => {
       expect(response.statusCode).toBe(200);
       const repos = JSON.parse(response.body);
       
-      // Should only return repos with > 5 stars
-      expect(repos.length).toBe(6); // tutorialspoint, hapistrano, stache, dotenv-hs, cassava-conduit, inflections-hs
+      expect(repos.length).toBe(6); 
       expect(repos.every((r: any) => r.stars > 5)).toBe(true);
       
-      // Check structure
       expect(repos[0]).toMatchObject({
         name: expect.any(String),
         stars: expect.any(Number),
@@ -56,8 +51,7 @@ describe("API Routes", () => {
       expect(response.statusCode).toBe(200);
       const repos = JSON.parse(response.body);
       
-      // Should only return repos with > 50 stars
-      expect(repos.length).toBe(2); // tutorialspoint, hapistrano
+      expect(repos.length).toBe(2);
       expect(repos.every((r: any) => r.stars > 50)).toBe(true);
     });
 
@@ -83,12 +77,10 @@ describe("API Routes", () => {
       
       expect(repos.length).toBe(5);
       
-      // Should be sorted by updatedAt in descending order
       for (let i = 1; i < repos.length; i++) {
         expect(new Date(repos[i-1].updatedAt) >= new Date(repos[i].updatedAt)).toBe(true);
       }
       
-      // First repo should be the most recently updated
       expect(repos[0].name).toBe("tutorialspoint");
     });
 
@@ -103,7 +95,6 @@ describe("API Routes", () => {
       
       expect(repos.length).toBe(3);
       
-      // Should still be sorted by updatedAt
       for (let i = 1; i < repos.length; i++) {
         expect(new Date(repos[i-1].updatedAt) >= new Date(repos[i].updatedAt)).toBe(true);
       }
@@ -162,7 +153,6 @@ describe("API Routes", () => {
         totalStars: expect.any(Number)
       });
       
-      // Calculate expected sum: 123+89+45+34+12+8+3+1 = 315
       expect(result.totalStars).toBe(315);
     });
 

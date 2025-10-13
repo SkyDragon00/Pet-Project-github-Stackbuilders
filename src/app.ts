@@ -6,7 +6,6 @@ export function buildApp() {
   const app = Fastify();
   const token = process.env.GITHUB_TOKEN; // optional
 
-  // Root endpoint to show available endpoints
   app.get("/", async (req, reply) => {
     return {
       message: "GitHub StackBuilders API",
@@ -23,7 +22,6 @@ export function buildApp() {
     };
   });
 
-  // Health check endpoint
   app.get("/health", async (req, reply) => {
     return { status: "ok", timestamp: new Date().toISOString() };
   });

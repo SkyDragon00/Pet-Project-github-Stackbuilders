@@ -1,6 +1,6 @@
 export type Repo = {
   name: string;
   stars: number;
-  updatedAt: string; // ISO
+  updatedAt: string;
   url: string;
 };
